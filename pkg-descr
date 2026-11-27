@@ -1,0 +1,36 @@
+Fallback Crypto chooses which of the kernel's crypto drivers encrypts
+the IPsec tunnels the host carries itself - on a Sophos XGS, those its
+coprocessor does not take: aesni, as OPNsense ships, or ossl, the
+kernel's OpenSSL-based driver, beside aesni or in its place. The page
+shows the host's processor and the features AES-GCM depends on, the
+crypto providers present, and the IPsec SAs the host holds with their
+algorithms.
+
+Plugin Changelog
+================
+
+1.0.3
+
+* Every source file names where it comes from and carries the project's
+  notice; no code line changes
+
+1.0.2
+
+* an update installed only as its owner signed it: the release's
+  manifest checked with the release key this plugin carries, and the
+  archive's SHA-256 and size the signed ones
+* the latest release's signature read by the tag its manifest names,
+  and a manifest too deep to parse refused by its signature
+
+1.0.1
+
+* "ossl only" refused where ossl has no AES-GCM, as aesni off would leave IPsec to plain software
+* the page says Apply needed, Reboot needed or In effect from what runs, and apply's steps in the page's language
+* a failed kldload fails the apply and writes nothing
+* removal takes the plugin's own tunable row; an install applies the saved setting again
+* an SA behind NAT counted, with its own algorithms; processor features read on 26.7
+* the page's menu entry carries an icon in the XGS section, and a Font Awesome 6 one in its own
+
+1.0.0
+
+* Initial release
